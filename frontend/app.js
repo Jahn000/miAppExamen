@@ -1,29 +1,94 @@
-function listar(){
+const API="http://192.168.1.50:8080/api";
 
-fetch("http://192.168.1.50:8080/api/usuarios.php")
-.then(res=>res.json())
+cargarRoles();
+listar();
+
+function cargarRoles(){
+
+fetch(API+"/roles.php")
+.then(r=>r.json())
 .then(data=>{
 
-let html="<table border='1'>";
-
-html+="<tr><th>ID</th><th>Nombre</th><th>Usuario</th></tr>";
+let html="";
 
 data.forEach(x=>{
 
-html+=`
-<tr>
-<td>${x.id}</td>
-<td>${x.nombre}</td>
-<td>${x.user}</td>
-</tr>
-`;
+html+=`<option value="${x.id}">${x.nombre}</option>`;
 
 });
 
-html+="</table>";
-
-document.getElementById("resultado").innerHTML=html;
+document.getElementById("rol").innerHTML=html;
 
 });
 
 }
+
+function listar(){
+
+fetch(API+"/usuarios.php")
+.then(r=>r.json())
+.then(data=>{
+
+let html="";
+
+data.forEach(x=>{
+
+html+=`
+
+<tr>
+
+<td>${x.id}</td>
+<td>${x.nombre}</td>
+<td>${x.user}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("tabla").innerHTML=html;
+
+});
+
+}
+
+document.getElementById("frmUsuario").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+fetch(API+"/usuarios.php",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+rol_id:document.getElementById("rol").value,
+nombre:document.getElementById("nombre").value,
+apePaterno:document.getElementById("apePaterno").value,
+apeMaterno:document.getElementById("apeMaterno").value,
+user:document.getElementById("user").value,
+password:document.getElementById("password").value,
+estado:document.getElementById("estado").value
+
+})
+
+})
+
+.then(r=>r.json())
+
+.then(()=>{
+
+alert("Registrado");
+
+listar();
+
+});
+
+});

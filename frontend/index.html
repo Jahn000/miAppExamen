@@ -1,17 +1,68 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Sistema de Usuarios</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>CRUD Usuarios</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>Sistema de Usuarios</h1>
+<h2>Registro de Usuarios</h2>
 
-<button onclick="listar()">Listar Usuarios</button>
+<form id="frmUsuario">
 
-<div id="resultado"></div>
+<label>Rol</label><br>
+<select id="rol"></select><br><br>
+
+<label>Nombre</label><br>
+<input type="text" id="nombre"><br><br>
+
+<label>Apellido Paterno</label><br>
+<input type="text" id="apePaterno"><br><br>
+
+<label>Apellido Materno</label><br>
+<input type="text" id="apeMaterno"><br><br>
+
+<label>Usuario</label><br>
+<input type="text" id="user"><br><br>
+
+<label>Password</label><br>
+<input type="password" id="password"><br><br>
+
+<label>Estado</label><br>
+
+<select id="estado">
+<option>Activo</option>
+<option>Inactivo</option>
+</select>
+
+<br><br>
+
+<button type="submit">Registrar</button>
+
+</form>
+
+<hr>
+
+<h2>Usuarios</h2>
+
+<table border="1">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Nombre</th>
+<th>Usuario</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabla"></tbody>
+
+</table>
 
 <script src="app.js"></script>
 
